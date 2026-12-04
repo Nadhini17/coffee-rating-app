@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coffee Rating App ☕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#1a120b;color:white;text-align:center;padding:20px}
+h1{color:#ffcc80}
+.card{background:#2d1e12;padding:20px;margin:15px auto;max-width:400px;border-radius:15px;box-shadow:0 4px 10px black}
+button{background:#ff9800;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:16px}
+button:hover{background:#ffc107}
+.votes{font-size:22px;color:#ffcc80;margin:10px}
+.bar{background:#444;height:12px;border-radius:10px;overflow:hidden}
+.fill{background:#ff9800;height:100%;width:0%}
+</style>
+</head>
+<body>
+<h1>☕ Coffee Rating App</h1>
+<p>Unakku pudicha coffee ku Vote pannu!</p>
+<div id="list"></div>
+
+<script>
+let coffees = JSON.parse(localStorage.getItem('coffees')) || [
+{name:"☕ Espresso", votes:0},
+{name:"🤎 Cappuccino", votes:0},
+{name:"🥛 Latte", votes:0},
+{name:"🍫 Mocha", votes:0},
+{name:"🧊 Cold Brew", votes:0}
+];
+
+function save(){ localStorage.setItem('coffees', JSON.stringify(coffees)); }
+function render(){
+let max = Math.max(...coffees.map(c=>c.votes),1);
+document.getElementById('list').innerHTML = coffees.map((c,i)=>`
+<div class="card">
+<h2>${c.name}</h2>
+<div class="votes">❤️ ${c.votes} Votes</div>
+<div class="bar"><div class="fill" style="width:${(c.votes/max)*100}%"></div></div><br>
+<button onclick="vote(${i})">Vote 👍</button>
+</div>`).join('');
+}
+function vote(i){ coffees[i].votes++; save(); render(); }
+render();
+</script>
+</body>
+</html>
